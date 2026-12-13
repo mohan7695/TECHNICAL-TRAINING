@@ -1,0 +1,18 @@
+class Solution {
+    public String replaceDigits(String s) {
+        StringBuilder sb = new StringBuilder();
+
+        char last = '\0';
+
+        for (char ch : s.toCharArray()) {
+            if (Character.isLetter(ch)) {
+                sb.append(ch);
+                last = ch;
+            } else {
+                char t = (char) (last + (ch - '0'));
+                sb.append(t);
+            }
+        }
+        return sb.toString();
+    }
+}
