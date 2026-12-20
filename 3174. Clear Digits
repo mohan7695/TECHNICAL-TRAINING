@@ -1,0 +1,21 @@
+class Solution {
+    public String clearDigits(String s) {
+        Stack<Character> stack  = new Stack<>();
+        StringBuilder sb =new StringBuilder();
+
+        for(char ch : s.toCharArray()){
+            if(Character.isLetter(ch)){
+                stack.push(ch);
+            }
+            else{
+                if(!stack.isEmpty()){
+                    stack.pop();
+                }
+            }
+        }
+        while(!stack.isEmpty()){
+            sb.append(stack.pop());
+        }
+        return sb.reverse().toString();
+    }
+}
